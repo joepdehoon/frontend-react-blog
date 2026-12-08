@@ -1,16 +1,52 @@
+
+/* Algemene pagina */
+
 .page-container {
     width: 100%;
-    height: 100vh;
-    color: white;
-    background: rgb(44,47,57);
-    /*Wil jij ook zo'n coole gradient maken? Deze is gemaakt via https://cssgradient.io/ - kind kan de was doen!*/
-    background: linear-gradient(37deg, rgba(44,47,57,1) 0%, rgba(0,0,0,1) 8%, rgba(80,83,92,1) 100%);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    min-height: 100vh;
+    background-color: #e8e9ed;
+    color: #2C2F39;
 }
 
-.page-container img {
-    width: 500px;
+/* Navigatiebalk */
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+
+    width: 100%;
+    padding: 25px 40px;
+
+    background-color: #2C2F39;
+}
+
+/* Navigatielinks */
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+}
+
+/* Actieve navigatielink */
+
+nav a.active {
+    color: #38E991;
+}
+
+/* Overzichtspagina */
+
+.page-container > h1,
+.page-container > p,
+.page-container > div {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }

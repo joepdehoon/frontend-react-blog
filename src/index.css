@@ -1,10 +1,12 @@
-/*In dit bestand plaats je alle algemene styling die geldt voor de gehele applicatie*/
+
+/* Algemene styling */
 
 :root {
   --color-primary: #38E991;
   --color-secondary: #2C2F39;
   --color-tertiary: #50535C;
   --color-white: #FFFFFF;
+  --color-background: #E8E9ED;
 }
 
 * {
@@ -21,22 +23,18 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  -webkit-text-size-adjust: 100%;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
   font-family: inherit;
 }
 
 h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-  margin-block: 0.67em;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+  font-size: 2.5rem;
+  line-height: 1.2;
   margin-block: 0.67em;
 }
 
@@ -46,10 +44,6 @@ h2 {
 
 h3 {
   margin-block: 1em;
-}
-
-h4 {
-  margin-block: 1.33em;
 }
 
 p {

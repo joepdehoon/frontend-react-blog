@@ -15,15 +15,12 @@ function PostDetail() {
 
     return (
         <div>
-
             <h1>
                 {post.title} ({post.readTime} minuten)
             </h1>
-
             <h3>{post.subtitle}</h3>
-
             <p>
-                Geschreven door {post.author} op {formatDate(post.created)}
+                Geschreven doorr {post.author} op {formatDate(post.created)}
             </p>
 
             <p>{post.content}</p>

@@ -1,25 +1,56 @@
 
+import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import posts from '../constants/data.json'
 import formatDate from '../helpers/formatDate'
 
-function PostDetail() {
+const API_URL = 'https://novi-backend-api-wgsgz.ondigitalocean.app/api/blogposts'
+const PROJECT_ID = '0249ff0d-9a1e-4fec-a7bd-e77a411c81c8'
 
+function PostDetail() {
     const { id } = useParams()
 
-    const post = posts.find((post) => post.id === Number(id))
+    const [post, setPost] = useState(null)
+    const [error, setError] = useState('')
+
+    useEffect(() => {
+        const fetchPost = async () => {
+            try {
+                const response = await fetch(`${API_URL}/${id}`, {
+                    method: 'GET',
+                    headers: {
+                        'novi-education-project-id': "0249ff0d-9a1e-4fec-a7bd-e77a411c81c8"
+                    }
+                })
+
+                if (!response.ok) {
+                    throw new Error('Ophalen van blogpost mislukt.')
+                }
+
+                const data = await response.json()
+
+                console.log(data)
+                setPost(data)
+
+            } catch (error) {
+                console.error(error)
+                setError('Het ophalen van de blogpost is mislukt.')
+            }
+        }
+
+        fetchPost()
+    }, [id])
+
+    if (error) {
+        return <p className="error">{error}</p>
+    }
 
     if (!post) {
-        return <h1>Blogpost niet gevonden</h1>
+        return <p>Blogpost wordt geladen...</p>
     }
 
     return (
         <div>
-
-            <h1>
-                {post.title} ({post.readTime} minuten)
-            </h1>
-
+            <h1>{post.title} ({post.readTime} minuten)</h1>
             <h3>{post.subtitle}</h3>
 
             <p>
@@ -35,7 +66,6 @@ function PostDetail() {
             <Link to="/posts">
                 Terug naar de overzichtspagina
             </Link>
-
         </div>
     )
 }
